@@ -1,0 +1,93 @@
+import { useState } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { Label } from "@/components/ui/label";
+
+const partyColors = ["bg-orange-400", "bg-blue-400", "bg-purple-400", "bg-green-400"];
+
+const dummyData = {
+  AQ40: {
+    parties: [
+      ["Tek", "Wonald/Spizike"],
+      ["Fatbear", "Blazing"],
+      ["Selarin", "Andrice/Dallaron"],
+      ["Joywin", "Goated"],
+    ],
+    meleeIn: ["Fatbear", "Tek", "Mumbo", "Suw"],
+    meleeOut: ["Zaisho", "Djsnake"],
+  },
+  BWL: {
+    parties: [
+      ["Throwing", "Redeem"],
+      ["Sylrogas", "Joywin"],
+    ],
+    meleeIn: ["Blazing", "Skoalz"],
+    meleeOut: ["Malachaii", "Fatbear"],
+  },
+};
+
+export default function RaidDashboard() {
+  const [activeRaid, setActiveRaid] = useState("AQ40");
+  const [data, setData] = useState(dummyData);
+
+  return (
+    <div className="p-4 grid gap-4">
+      <h1 className="text-3xl font-bold text-white">Ethereal Raid Dashboard</h1>
+
+      <Tabs defaultValue="AQ40" onValueChange={setActiveRaid}>
+        <TabsList>
+          <TabsTrigger value="AQ40">AQ40</TabsTrigger>
+          <TabsTrigger value="BWL">BWL</TabsTrigger>
+        </TabsList>
+
+        {Object.entries(data).map(([raid, raidData]) => (
+          <TabsContent value={raid} key={raid}>
+            <div className="grid grid-cols-2 gap-4">
+              <Card>
+                <CardContent className="p-4">
+                  <h2 className="text-xl font-semibold">Party Assignments</h2>
+                  <div className="grid grid-cols-2 gap-2 mt-2">
+                    {raidData.parties.map((group, i) => (
+                      <div key={i} className={`p-2 rounded ${partyColors[i % partyColors.length]}`}>
+                        <p className="font-bold">Party {i + 1}</p>
+                        {group.map((name, j) => (
+                          <p key={j}>{name}</p>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardContent className="p-4">
+                  <h2 className="text-xl font-semibold">Melee In / Out</h2>
+                  <div className="grid grid-cols-2 gap-4 mt-2">
+                    <div>
+                      <Label className="text-sm">Melee In</Label>
+                      <ul className="list-disc list-inside">
+                        {raidData.meleeIn.map((name, i) => (
+                          <li key={i}>{name}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div>
+                      <Label className="text-sm">Melee Out</Label>
+                      <ul className="list-disc list-inside">
+                        {raidData.meleeOut.map((name, i) => (
+                          <li key={i}>{name}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </TabsContent>
+        ))}
+      </Tabs>
+    </div>
+  );
+}
